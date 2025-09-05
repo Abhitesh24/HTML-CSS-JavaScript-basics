@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>All Mix Example</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin-top: 50px;
+      background-color: #f0f0f0;
+    }
+    h1 {
+      color: #333;
+    }
+    button {
+      background-color: #4CAF50;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      font-size: 16px;
+      border-radius: 5px;
+      cursor: pointer;
+      margin-top: 20px;
+    }
+    button:hover {
+      background-color: #45a049;
+    }
+    input {
+      display: block;
+      margin: 10px auto;
+      padding: 8px;
+      width: 200px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+    #submitBtn {
+      display: none;
+    }
+    #output {
+      margin-top: 20px;
+      font-size: 16px;
+      color: #222;
+    }
+  </style>
+</head>
+<body>
+  <h1 id="title">Welcome to My Page</h1>
+  <button id="startBtn" onclick="showForm()">Click Me</button>
+
+  <div id="formContainer" style="display:none;">
+    <input type="text" id="name" placeholder="Enter your name">
+    <input type="text" id="address" placeholder="Enter your address">
+    <input type="text" id="phone" placeholder="Enter your phone number">
+    <input type="text" id="profession" placeholder="Enter your profession">
+    <button id="submitBtn" onclick="showDetails()">Submit</button>
+  </div>
+
+  <div id="output"></div>
+
+  <script>
+    function showForm() {
+      let title = document.getElementById("title");
+      title.innerHTML = "Please fill in your details:";
+      title.style.color = "blue";
+
+      document.getElementById("startBtn").style.display = "none";
+      document.getElementById("formContainer").style.display = "block";
+      document.getElementById("submitBtn").style.display = "inline-block";
+    }
+
+    function showDetails() {
+      let name = document.getElementById("name").value;
+      let address = document.getElementById("address").value;
+      let phone = document.getElementById("phone").value;
+      let profession = document.getElementById("profession").value;
+
+      if (name && address && phone && profession) {
+        document.getElementById("output").innerHTML = 
+          `<p><strong>Name:</strong> ${name}</p>
+           <p><strong>Address:</strong> ${address}</p>
+           <p><strong>Phone:</strong> ${phone}</p>
+           <p><strong>Profession:</strong> ${profession}</p>`;
+      } else {
+        document.getElementById("output").innerHTML = 
+          "<p style='color:red;'>Please fill in all fields!</p>";
+      }
+    }
+  </script>
+</body>
+</html>
